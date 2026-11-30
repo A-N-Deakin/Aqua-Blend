@@ -52,7 +52,7 @@ x-airflow-common:
   image: aquablend-airflow:3.3.1
   build:
     context: .
-    dockerfile: Dockerfile 
+    dockerfile: Dockerfile
   env_file:
     - ${ENV_FILE_PATH:-.env}
   environment:
