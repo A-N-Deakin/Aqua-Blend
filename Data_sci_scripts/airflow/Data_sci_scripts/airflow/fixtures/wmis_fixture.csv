@@ -1,0 +1,3 @@
+station,station_name,parameter,variable_code,datasource,matched_variable_name,datetime,value,quality_code
+12345,Test River,pH,PH,WQ,pH,2023-01-01,7.2,1
+12345,Test River,Turbidity,TURB,WQ,Turbidity,2023-01-01,1.5,1
