@@ -316,11 +316,41 @@ def main():
     df = df.astype(object).where(pd.notnull(df), None)
     records = df.to_dict(orient="records")
 
+    print("First record sent to Supabase:")
+    print({
+        "source_id": repr(records[0]["source_id"]),
+        "measurement_datetime": repr(records[0]["measurement_datetime"]),
+    })
+
     processed_rows = 0
     ignore_existing = not args.update_existing
+    #     df = df.astype(object).where(pd.notnull(df), None)
+    # records = df.to_dict(orient="records")
+
+    # print("First record sent to Supabase:")
+    # print({
+    #     "source_id": repr(records[0]["source_id"]),
+    #     "measurement_datetime": repr(records[0]["measurement_datetime"]),
+    # })
+
+    # processed_rows = 0
+    # ignore_existing = not args.update_existing
 
     print(
         "\nUpsert mode: "
+#     df = df.astype(object).where(pd.notnull(df), None)
+#     records = df.to_dict(orient="records")
+#     print("First record sent to Supabase:")
+# print({
+#     "source_id": repr(records[0]["source_id"]),
+#     "measurement_datetime": repr(records[0]["measurement_datetime"]),
+# })
+    
+#     processed_rows = 0
+#     ignore_existing = not args.update_existing
+
+#     print(
+#         "\nUpsert mode: "
         + (
             "preserve existing conflicting rows"
             if ignore_existing

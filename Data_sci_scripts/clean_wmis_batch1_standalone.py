@@ -87,25 +87,62 @@ def infer_source_type(source_name):
 
 
 def fix_datetime(val):
-    """Normalize legacy M/D/YY and notebook ISO dates to YYYY/MM/DD."""
+    """Normalize legacy M/D/YY and four-digit-year dates to YYYY/MM/DD."""
     s = str(val).strip()
+
     if not s or s.lower() in {"nan", "nat", "none", "<na>"}:
         return None
 
-    if "/" in s:
-        parts = s.split("/")
-        if len(parts) != 3:
-            raise ValueError(f"Unsupported WMIS datetime value: {val!r}")
-        month, day, year = (int(part) for part in parts)
-        year += 2000 if year < 70 else 1900
-        parsed = pd.Timestamp(year=year, month=month, day=day)
-    else:
-        try:
+    try:
+        if "/" in s:
+            parts = s.split("/")
+            if len(parts) != 3:
+                raise ValueError(f"Unsupported WMIS datetime value: {val!r}")
+
+            first, second, third = (int(part) for part in parts)
+
+            if len(parts[0]) == 4:
+                # YYYY/MM/DD
+                year, month, day = first, second, third
+            elif len(parts[2]) == 4:
+                # MM/DD/YYYY
+                month, day, year = first, second, third
+            else:
+                # Legacy M/D/YY
+                month, day = first, second
+                year = third + (2000 if third < 70 else 1900)
+
+            parsed = pd.Timestamp(year=year, month=month, day=day)
+
+        else:
             parsed = pd.to_datetime(s, errors="raise")
-        except (ValueError, TypeError) as exc:
-            raise ValueError(f"Unsupported WMIS datetime value: {val!r}") from exc
+
+    except (ValueError, TypeError) as exc:
+        raise ValueError(
+            f"Unsupported WMIS datetime value: {val!r}"
+        ) from exc
 
     return parsed.strftime("%Y/%m/%d")
+# def fix_datetime(val):
+#     """Normalize legacy M/D/YY and notebook ISO dates to YYYY/MM/DD."""
+#     s = str(val).strip()
+#     if not s or s.lower() in {"nan", "nat", "none", "<na>"}:
+#         return None
+
+#     if "/" in s:
+#         parts = s.split("/")
+#         if len(parts) != 3:
+#             raise ValueError(f"Unsupported WMIS datetime value: {val!r}")
+#         month, day, year = (int(part) for part in parts)
+#         year += 2000 if year < 70 else 1900
+#         parsed = pd.Timestamp(year=year, month=month, day=day)
+#     else:
+#         try:
+#             parsed = pd.to_datetime(s, errors="raise")
+#         except (ValueError, TypeError) as exc:
+#             raise ValueError(f"Unsupported WMIS datetime value: {val!r}") from exc
+
+#     return parsed.strftime("%Y/%m/%d")
 
 
 def repair(raw_path: Path) -> pd.DataFrame:

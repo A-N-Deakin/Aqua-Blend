@@ -9,8 +9,7 @@ AIRFLOW_PROJECT_DIR = "/opt/airflow/project/airflow"
 DATA_SCI_DIR = "/opt/airflow/project/Data_sci_scripts"
 
 FIXTURE_CSV = f"{AIRFLOW_PROJECT_DIR}/fixtures/wmis_fixture.csv"
-CLEANED_CSV = f"{AIRFLOW_PROJECT_DIR}/data/processed/wmis_fixture_cleaned.csv"
-
+CLEANED_CSV = f"{AIRFLOW_PROJECT_DIR}/data/processed/wmis_fixture_cleaned_run.csv"
 CLEANING_WRAPPER = f"{AIRFLOW_PROJECT_DIR}/scripts/run_wmis_cleaning.py"
 CLEANING_SCRIPT = f"{DATA_SCI_DIR}/clean_wmis_batch1_standalone.py"
 UPSERT_SCRIPT = f"{DATA_SCI_DIR}/supabase_final_data_upsert.py"
